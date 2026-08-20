@@ -1,0 +1,153 @@
+.explore-page {
+  padding: 0 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.explore-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.explore-section-header h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 5px;
+}
+
+.explore-section-header p {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.explore-loading {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.explore-empty {
+  background: #f7f7f7;
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.explore-empty p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 6px;
+}
+
+.explore-empty span {
+  font-size: 13px;
+  color: #888;
+}
+
+.explore-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.explore-row::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-card {
+  flex: 0 0 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.explore-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+  transform: translateY(-2px);
+}
+
+.explore-card-image {
+  height: 130px;
+  background-size: cover;
+  background-position: center;
+  background-color: #222;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 12px;
+}
+
+.explore-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.6) 100%);
+}
+
+.explore-card-type {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.explore-card-body {
+  padding: 12px 14px 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.explore-card-instructor {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+.explore-card-time {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.explore-card-duration {
+  font-size: 12px;
+  color: #aaa;
+  margin: 0;
+}
+
+.explore-card-footer {
+  padding: 8px 14px 14px;
+}
+
+.explore-book-btn {
+  display: block;
+  text-align: center;
+  padding: 8px;
+  background: #111;
+  color: #fff;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.explore-book-btn:hover {
+  background: #333;
+}

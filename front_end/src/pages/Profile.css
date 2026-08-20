@@ -1,0 +1,523 @@
+.profile-page {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.profile-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  padding: 28px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 90px;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.profile-avatar svg {
+  width: 52px;
+  height: 52px;
+}
+
+.profile-sidebar-info {
+  text-align: center;
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+
+.profile-sidebar-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+
+.profile-nav {
+  width: 100%;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 6px;
+}
+
+.profile-nav-group {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.profile-nav-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.profile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  text-decoration: none;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 8px;
+}
+
+.profile-nav-item:hover {
+  background: #f5f5f5;
+}
+
+.profile-nav-item--active {
+  background: #f0f0f0;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-nav-divider {
+  width: 100%;
+  height: 1px;
+  background: #f0f0f0;
+  margin-top: 6px;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 16px);
+  margin: 8px 8px 0;
+  padding: 11px 20px;
+  background: transparent;
+  border: none;
+  color: #e53e3e;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.logout-btn:hover {
+  background: #fff0f0;
+}
+
+.profile-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.profile-content .bookings-page,
+.profile-content .timetable-page {
+  max-width: none;
+  margin: 0;
+}
+
+.profile-section {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.profile-section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 18px;
+}
+
+
+.section-placeholder {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.profile-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 14px;
+}
+
+.profile-detail:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: #888;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: #111;
+}
+
+
+.section-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin: -10px 0 20px;
+}
+
+/* Change Password */
+.pw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.pw-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pw-form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.pw-input-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.pw-input-wrapper:focus-within {
+  border-color: #111;
+}
+
+.pw-input-wrapper input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: transparent;
+}
+
+.pw-input-wrapper button {
+  background: none;
+  border: none;
+  border-left: 1px solid #ddd;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+}
+
+.pw-input-wrapper button:hover {
+  color: #111;
+}
+
+.pw-error {
+  font-size: 13px;
+  color: #e53e3e;
+  margin: 0;
+}
+
+.pw-success {
+  font-size: 13px;
+  color: #2d7a3a;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pw-submit {
+  padding: 11px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pw-submit:hover:not(:disabled) {
+  background: #333;
+}
+
+.pw-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pref-select {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.pref-select:focus {
+  border-color: #111;
+}
+
+/* Manage Membership */
+.current-plan-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.current-plan-banner--none {
+  color: #888;
+  font-size: 14px;
+}
+
+.current-plan-banner--none p {
+  margin: 0;
+}
+
+.current-plan-label {
+  font-size: 12px;
+  color: #888;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+
+.current-plan-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+}
+
+.current-plan-badge {
+  background: #e6f4ea;
+  color: #2d7a3a;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.cancel-membership-btn {
+  background: none;
+  border: 1px solid #e53e3e;
+  color: #e53e3e;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cancel-membership-btn:hover {
+  background: #e53e3e;
+  color: #fff;
+}
+
+.membership-plans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.membership-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.membership-plan-row--active {
+  border-color: #111;
+  background: #fafafa;
+}
+
+.membership-plan-info {
+  flex: 1;
+}
+
+.membership-plan-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+.membership-plan-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 8px;
+}
+
+.membership-plan-price span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #888;
+}
+
+.membership-plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.membership-plan-features li {
+  font-size: 12px;
+  color: #666;
+}
+
+.membership-plan-features li::before {
+  content: "✓ ";
+  color: #2d7a3a;
+  font-weight: 700;
+}
+
+.membership-select-btn {
+  padding: 10px 20px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  margin-left: 20px;
+}
+
+.membership-select-btn:hover:not(:disabled) {
+  background: #333;
+}
+
+.membership-select-btn--current {
+  background: transparent;
+  color: #111;
+  border: 1px solid #ddd;
+  cursor: default;
+}
+
+.membership-select-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* My Ratings */
+.my-ratings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.my-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.my-rating-row:last-child {
+  border-bottom: none;
+}
+
+.my-rating-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-rating-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 3px;
+}
+
+.my-rating-meta {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+.my-rating-stars {
+  display: flex;
+  gap: 2px;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.my-rating-stars .star {
+  font-size: 18px;
+  color: #ddd;
+}
+
+.my-rating-stars .star--filled {
+  color: #f59e0b;
+}

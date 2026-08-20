@@ -1,0 +1,133 @@
+@import "./ClassDetail.css";
+@import "./SportPage.css";
+@import "./Timetable.css";
+
+.session-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 60px;
+}
+
+.session-detail-loading {
+  text-align: center;
+  padding: 80px 0;
+  color: #888;
+  font-size: 15px;
+}
+
+.session-detail-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+}
+
+.session-detail-back {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  align-self: flex-start;
+}
+
+.session-detail-back:hover {
+  color: #111;
+}
+
+.session-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.session-detail-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.session-detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sd-section h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 14px;
+}
+
+.sd-section > p {
+  font-size: 15px;
+  color: rgba(0,0,0,0.65);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.sd-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.sd-reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.session-detail-error {
+  font-size: 13px;
+  color: #e53e3e;
+  margin: 0 0 12px;
+}
+
+.session-detail-success {
+  font-size: 13px;
+  color: #2d7a3a;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.class-detail-cta--cancel {
+  background: transparent;
+  color: #e53e3e;
+  border: 1px solid #e53e3e;
+}
+
+.class-detail-cta--cancel:hover {
+  background: #e53e3e;
+  color: #fff;
+}
+
+.class-detail-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .sd-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .session-detail-title {
+    font-size: 26px;
+  }
+
+  .session-detail-content {
+    grid-template-columns: 1fr;
+  }
+
+  .session-detail-sidebar {
+    position: static;
+  }
+}

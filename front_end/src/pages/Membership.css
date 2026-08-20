@@ -1,0 +1,226 @@
+.membership-page {
+  padding: 0 0 60px;
+}
+
+.membership-header {
+  margin-bottom: 48px;
+}
+
+.membership-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: #111;
+}
+
+.membership-header p {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 16px;
+  margin: 0;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 72px;
+}
+
+.plan-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.plan-card--featured {
+  border-color: #111;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.plan-card-strip {
+  background: #f0f0f0;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plan-card--featured .plan-card-strip {
+  background: #111;
+}
+
+.plan-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+}
+
+.plan-card--featured .plan-name {
+  color: #fff;
+}
+
+.plan-badge {
+  background: #fff;
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.plan-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.price-amount {
+  font-size: 40px;
+  font-weight: 800;
+  color: #111;
+  line-height: 1;
+}
+
+.price-period {
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 500;
+}
+
+.plan-tagline {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.5);
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.plan-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.feature-item--included {
+  color: #111;
+}
+
+.feature-item--excluded {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.feature-tick {
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  color: #111;
+}
+
+.feature-cross {
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.plan-btn {
+  display: block;
+  text-align: center;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  background: #111;
+  color: #fff;
+  transition: background 0.15s;
+}
+
+.plan-btn:hover {
+  background: #333;
+}
+
+.perks-section {
+  margin-bottom: 72px;
+}
+
+.perks-section h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 28px;
+}
+
+.perks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.perk-card {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 24px 20px;
+}
+
+.perk-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 8px;
+}
+
+.perk-card p {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .perks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .perks-grid {
+    grid-template-columns: 1fr;
+  }
+}

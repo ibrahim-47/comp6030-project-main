@@ -1,0 +1,20 @@
+# Mac
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Frontend
+front_end/node_modules/
+front_end/dist/
+front_end/.vite/
+
+# Backend
+gym-app-backend/node_modules/
+
+# Environment files
+.env
+
+# Logs
+*.log

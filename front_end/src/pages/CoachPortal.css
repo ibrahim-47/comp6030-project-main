@@ -1,0 +1,281 @@
+.coach-badge {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.coach-classes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coach-class-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 18px 20px;
+  background: #fafafa;
+}
+
+.coach-class-card--past {
+  opacity: 0.55;
+}
+
+.coach-class-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.coach-class-info h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+.coach-class-meta {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 2px;
+}
+
+.coach-class-capacity {
+  font-size: 12px;
+  color: #aaa;
+  margin: 0;
+}
+
+.coach-class-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.coach-action-btn {
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.coach-action-btn:hover {
+  background: #f5f5f5;
+}
+
+.coach-action-btn--danger {
+  border-color: #e53e3e;
+  color: #e53e3e;
+}
+
+.coach-action-btn--danger:hover {
+  background: #e53e3e;
+  color: white;
+}
+
+.coach-class-edit {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.coach-delete-confirm {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #fff5f5;
+  border-radius: 8px;
+  border: 1px solid #ffd0d0;
+}
+
+.coach-delete-confirm p {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 12px;
+}
+
+.coach-delete-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.class-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 580px;
+}
+
+.class-form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.class-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.class-form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.class-form-group input,
+.class-form-group select,
+.class-form-group textarea {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.class-form-group input:focus,
+.class-form-group select:focus,
+.class-form-group textarea:focus {
+  border-color: #111;
+}
+
+.class-form-group textarea {
+  resize: vertical;
+}
+
+.class-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.class-form-cancel {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #888;
+  cursor: pointer;
+  padding: 0;
+}
+
+.class-form-cancel:hover {
+  color: #111;
+}
+
+.attendees-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.attendee-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.attendee-row:last-child {
+  border-bottom: none;
+}
+
+.attendee-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  min-width: 140px;
+}
+
+.attendee-email {
+  font-size: 13px;
+  color: #888;
+  flex: 1;
+}
+
+.coach-ratings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.coach-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.coach-rating-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coach-rating-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+.coach-rating-count {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.coach-rating-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coach-rating-avg {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+
+.coach-ratings-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 0;
+  color: #aaa;
+  text-align: center;
+}
+
+.coach-ratings-placeholder p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #888;
+  margin: 0;
+}
+
+.coach-ratings-placeholder span {
+  font-size: 13px;
+  color: #bbb;
+}

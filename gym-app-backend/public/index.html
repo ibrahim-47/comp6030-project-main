@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gym App - Authentication</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 350px;
+      margin: 80px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 10px;
+      cursor: pointer;
+      color: blue;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .test-panel {
+      width: 350px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    pre {
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h2 id="formTitle">Login</h2>
+
+  <div id="registerFields" style="display:none;">
+    <input type="text" id="first_name" placeholder="First Name">
+    <input type="text" id="surname" placeholder="Surname">
+  </div>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="submitForm()">Submit</button>
+
+  <div class="switch" onclick="toggleForm()">
+    Switch to Register
+  </div>
+
+  <div id="message"></div>
+
+</div>
+
+<div class="test-panel">
+
+  <h2>Booking Test Panel</h2>
+
+  <button onclick="bookClass()">Book Class ID 4</button>
+
+  <button onclick="viewMyBookings()">View My Bookings</button>
+
+  <pre id="output">API responses will appear here...</pre>
+
+</div>
+
+<script>
+
+let isRegister = false;
+
+function toggleForm() {
+  isRegister = !isRegister;
+
+  const title = document.getElementById("formTitle");
+  const fields = document.getElementById("registerFields");
+  const switchText = document.querySelector(".switch");
+
+  if (isRegister) {
+    title.innerText = "Register";
+    fields.style.display = "block";
+    switchText.innerText = "Switch to Login";
+  } else {
+    title.innerText = "Login";
+    fields.style.display = "none";
+    switchText.innerText = "Switch to Register";
+  }
+}
+
+async function submitForm() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  try {
+
+    if (isRegister) {
+
+      const first_name = document.getElementById("first_name").value;
+      const surname = document.getElementById("surname").value;
+
+      const response = await fetch("/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          first_name,
+          surname,
+          email,
+          password
+        })
+      });
+
+      const data = await response.json();
+      message.innerText = data.message;
+
+    } else {
+
+      const response = await fetch("/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email,
+          password
+        })
+      });
+
+      const data = await response.json();
+
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+        message.innerText =
+          "Login successful — you can now test bookings below.";
+      } else {
+        message.innerText = data.message;
+      }
+
+    }
+
+  } catch (error) {
+    console.error(error);
+    message.innerText = "Error connecting to server";
+  }
+}
+
+function getToken() {
+  return localStorage.getItem("token");
+}
+
+async function bookClass() {
+
+  const response = await fetch("/bookings", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + getToken()
+    },
+    body: JSON.stringify({
+      class_id: 4
+    })
+  });
+
+  const data = await response.json();
+
+  document.getElementById("output").textContent =
+    JSON.stringify(data, null, 2);
+}
+
+async function viewMyBookings() {
+
+  const token = getToken();
+
+  if (!token) {
+    document.getElementById("output").textContent =
+      "No token found. Please login first.";
+    return;
+  }
+
+  try {
+
+    const response = await fetch(
+      "http://localhost:3001/my-bookings",
+      {
+        method: "GET",
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      }
+    );
+
+    const bookings = await response.json();
+
+    let output = "";
+
+    bookings.forEach(b => {
+
+      output += `
+Booking ID: ${b.booking_id}
+Class: ${b.class_name}
+Coach: ${b.coach_first_name} ${b.coach_surname}
+Start: ${b.start_time}
+Status: ${b.status}
+`;
+
+      if (b.status === "CONFIRMED") {
+        output += `
+<button onclick="cancelBooking(${b.booking_id})">
+Cancel Booking
+</button>
+`;
+      }
+
+      output += `
+----------------------------
+`;
+
+    });
+
+    document.getElementById("output").innerHTML = output;
+
+  } catch (error) {
+
+    console.error(error);
+
+    document.getElementById("output").textContent =
+      "Error fetching bookings.";
+
+  }
+}
+
+async function cancelBooking(bookingId) {
+
+const token = getToken();
+
+try {
+
+  const response = await fetch(
+    `http://localhost:3001/bookings/${bookingId}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    alert("Server error: " + data.message);
+    return;
+  }
+
+  alert(data.message);
+
+  viewMyBookings();
+
+} catch (error) {
+
+  console.error("Cancel error:", error);
+
+  alert("Cancel failed — check server terminal");
+
+}
+
+}
+</script>
+
+</body>
+</html>
